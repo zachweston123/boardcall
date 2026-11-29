@@ -38,3 +38,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://boardcall.app/sitemap.xml
+Sitemap: https://boardcall.app/breaks/sitemap.xml

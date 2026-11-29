@@ -9,7 +9,7 @@ Facts on this page were checked on November 27, 2026, against the version on the
 ## Site
 
 - [Boardcall: surf forecast app that picks your board](https://boardcall.app/): the homepage, with screenshots, how the board pick is calculated, and an FAQ (summarized below).
-- [Surf break guides](https://boardcall.app/breaks/): when 20 well-known breaks work, by swell direction, wind, tide and break type, drawn from the app's own break catalog. Each break has its own page, listed under "Break guides" below.
+- [Surf break guides](https://boardcall.app/breaks/): a page for every one of the app's 435 breaks: when it works (swell direction, offshore wind, tide where researched), break type, local tips and etiquette, drawn from the app's own break catalog, most with a credited photo. Region pages list the breaks in each state or country, under "Break guides" below.
 - [Surfboard volume calculator](https://boardcall.app/tools/surfboard-volume-calculator.html): a target volume from weight, skill, wave size and swell period, worked out the way the app's board engine does it.
 - [Today's Break of the Day](https://boardcall.app/today/): the break Boardcall picked as today's best worldwide, updated each morning.
 
@@ -65,26 +65,46 @@ Facts on this page were checked on November 27, 2026, against the version on the
 
 ## Break guides
 
-- [Lower Trestles](https://boardcall.app/breaks/trestles-lowers.html)
-- [San Onofre (Old Man&#x27;s)](https://boardcall.app/breaks/san-onofre.html)
-- [Doheny State Beach](https://boardcall.app/breaks/doheny-state-beach.html)
-- [Huntington Beach Pier](https://boardcall.app/breaks/huntington-pier.html)
-- [Black&#x27;s Beach](https://boardcall.app/breaks/blacks-beach.html)
-- [Malibu (Surfrider)](https://boardcall.app/breaks/malibu-surfrider.html)
-- [Rincon](https://boardcall.app/breaks/rincon.html)
-- [Steamer Lane](https://boardcall.app/breaks/steamer-lane.html)
-- [Pleasure Point](https://boardcall.app/breaks/pleasure-point.html)
-- [Ocean Beach](https://boardcall.app/breaks/ocean-beach-sf.html)
-- [Waikiki](https://boardcall.app/breaks/waikiki.html)
-- [Ditch Plains](https://boardcall.app/breaks/montauk-ditch.html)
-- [Cape Hatteras (Buxton)](https://boardcall.app/breaks/outer-banks-buxton.html)
-- [Cocoa Beach](https://boardcall.app/breaks/cocoa-beach.html)
-- [New Smyrna Beach](https://boardcall.app/breaks/new-smyrna-beach.html)
-- [Tofino (Long Beach)](https://boardcall.app/breaks/tofino-long-beach-bc.html)
-- [Noosa (First Point)](https://boardcall.app/breaks/noosa-first-point-au.html)
-- [Bells Beach](https://boardcall.app/breaks/bells-beach-au.html)
-- [Jeffreys Bay (Supertubes)](https://boardcall.app/breaks/jeffreys-bay-za.html)
-- [Uluwatu](https://boardcall.app/breaks/uluwatu-id.html)
+- [All breaks](https://boardcall.app/breaks/)
+- [Surf spots in California](https://boardcall.app/breaks/california.html) (98 breaks)
+- [Surf spots in Florida](https://boardcall.app/breaks/florida.html) (30 breaks)
+- [Surf spots in Hawaii](https://boardcall.app/breaks/hawaii.html) (29 breaks)
+- [Surf spots in Australia](https://boardcall.app/breaks/australia.html) (25 breaks)
+- [Surf spots in Oregon](https://boardcall.app/breaks/oregon.html) (15 breaks)
+- [Surf spots in North Carolina](https://boardcall.app/breaks/north-carolina.html) (11 breaks)
+- [Surf spots in South Korea](https://boardcall.app/breaks/south-korea.html) (11 breaks)
+- [Surf spots in New Jersey](https://boardcall.app/breaks/new-jersey.html) (10 breaks)
+- [Surf spots in Indonesia](https://boardcall.app/breaks/indonesia.html) (9 breaks)
+- [Surf spots in Massachusetts](https://boardcall.app/breaks/massachusetts.html) (8 breaks)
+- [Surf spots in New York](https://boardcall.app/breaks/new-york.html) (8 breaks)
+- [Surf spots in Puerto Rico](https://boardcall.app/breaks/puerto-rico.html) (8 breaks)
+- [Surf spots in Netherlands](https://boardcall.app/breaks/netherlands.html) (7 breaks)
+- [Surf spots in Spain](https://boardcall.app/breaks/spain.html) (7 breaks)
+- [Surf spots in Washington](https://boardcall.app/breaks/washington.html) (7 breaks)
+- [Surf spots in Costa Rica](https://boardcall.app/breaks/costa-rica.html) (6 breaks)
+- [Surf spots in Rhode Island](https://boardcall.app/breaks/rhode-island.html) (6 breaks)
+- [Surf spots in Texas](https://boardcall.app/breaks/texas.html) (6 breaks)
+- [Surf spots in England](https://boardcall.app/breaks/england.html) (5 breaks)
+- [Surf spots in France](https://boardcall.app/breaks/france.html) (5 breaks)
+- [Surf spots in Mexico](https://boardcall.app/breaks/mexico.html) (5 breaks)
+- [Surf spots in Portugal](https://boardcall.app/breaks/portugal.html) (5 breaks)
+- [Surf spots in South Carolina](https://boardcall.app/breaks/south-carolina.html) (5 breaks)
+- [Surf spots in Panama](https://boardcall.app/breaks/panama.html) (4 breaks)
+- [Surf spots in Peru](https://boardcall.app/breaks/peru.html) (4 breaks)
+- [Surf spots in Sri Lanka](https://boardcall.app/breaks/sri-lanka.html) (4 breaks)
+- [Surf spots in Brazil](https://boardcall.app/breaks/brazil.html) (3 breaks)
+- [Surf spots in Chile](https://boardcall.app/breaks/chile.html) (3 breaks)
+- [Surf spots in El Salvador](https://boardcall.app/breaks/el-salvador.html) (3 breaks)
+- [Surf spots in Ireland](https://boardcall.app/breaks/ireland.html) (3 breaks)
+- [Surf spots in Japan](https://boardcall.app/breaks/japan.html) (3 breaks)
+- [Surf spots in Maine](https://boardcall.app/breaks/maine.html) (3 breaks)
+- [Surf spots in Maldives](https://boardcall.app/breaks/maldives.html) (3 breaks)
+- [Surf spots in Morocco](https://boardcall.app/breaks/morocco.html) (3 breaks)
+- [Surf spots in New Zealand](https://boardcall.app/breaks/new-zealand.html) (3 breaks)
+- [Surf spots in Nicaragua](https://boardcall.app/breaks/nicaragua.html) (3 breaks)
+- [Surf spots in South Africa](https://boardcall.app/breaks/south-africa.html) (3 breaks)
+- [Surf spots in Virginia](https://boardcall.app/breaks/virginia.html) (3 breaks)
+- [Surf spots in Wales](https://boardcall.app/breaks/wales.html) (3 breaks)
 
 ## Legal and support
 
