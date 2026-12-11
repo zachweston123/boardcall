@@ -213,6 +213,7 @@ strong { color: var(--ink); }
 .footer__brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; color: var(--ink); margin-bottom: 12px; }
 .footer__brand img { width: 26px; height: 26px; border-radius: 7px; }
 .footer__bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--ink-faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer__bottom a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .attribution { font-size: 13px; color: var(--ink-faint); max-width: 640px; }
 
 /* Guide article pages */
