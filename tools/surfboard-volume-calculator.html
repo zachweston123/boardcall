@@ -48,7 +48,7 @@
           "name": "How much volume do I need on a surfboard?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start from your body weight in kilograms and multiply by a skill coefficient: about 0.95 for a beginner, 0.60 for an intermediate, 0.42 for an advanced surfer and 0.35 for an expert. Then adjust for the day: short-period weak swell needs up to 12% more foam, and long-period clean swell about 10% less. Small waves under three feet need about 8% more, and big waves need more again, not less."
+            "text": "Start from your body weight in kilograms and multiply by a skill coefficient: about 0.95 for a beginner, 0.50 for an intermediate, 0.42 for an advanced surfer and 0.35 for an expert. Then adjust for the day: short-period weak swell needs up to 12% more foam, and long-period clean swell about 10% less. Small waves under three feet need about 8% more, and big waves need more again, not less."
           }
         },
         {
@@ -158,7 +158,7 @@
             <label>Skill level</label>
             <div class="seg" role="group" aria-label="Skill level">
               <button type="button" data-skill="0.95">Beginner</button>
-              <button type="button" data-skill="0.60" aria-pressed="true">Intermediate</button>
+              <button type="button" data-skill="0.50" aria-pressed="true">Intermediate</button>
               <button type="button" data-skill="0.42">Advanced</button>
               <button type="button" data-skill="0.35">Expert</button>
             </div>
@@ -253,7 +253,7 @@
         <thead><tr><th>Skill</th><th>Multiplier</th><th>75&nbsp;kg rider</th></tr></thead>
         <tbody>
           <tr><td>Beginner</td><td>0.95</td><td>71 L</td></tr>
-          <tr><td>Intermediate</td><td>0.60</td><td>45 L</td></tr>
+          <tr><td>Intermediate</td><td>0.50</td><td>38 L</td></tr>
           <tr><td>Advanced</td><td>0.42</td><td>32 L</td></tr>
           <tr><td>Expert</td><td>0.35</td><td>26 L</td></tr>
         </tbody>
@@ -330,7 +330,7 @@
   'use strict';
 
   var LB_PER_KG = 2.20462;
-  var state = { kg: 75, skill: 0.60, face: 4, period: 12, unit: 'kg' };
+  var state = { kg: 75, skill: 0.50, face: 4, period: 12, unit: 'kg' };
 
   function $(id) { return document.getElementById(id); }
 

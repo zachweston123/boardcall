@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The weekend surf call for your break, by email · Boardcall</title>
+<meta name="description" content="Pick your break. Every Thursday evening, one free email says whether this weekend is worth the drive and the best hours to go. 435 breaks worldwide.">
+<link rel="canonical" href="https://boardcall.app/weekend/">
+<meta name="referrer" content="no-referrer">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boardcall">
+<meta property="og:title" content="Is your break worth it this weekend?">
+<meta property="og:description" content="One free email every Thursday evening: worth going or save the drive, and the best hours.">
+<meta property="og:url" content="https://boardcall.app/weekend/">
+<meta property="og:image" content="https://boardcall.app/assets/images/og-icon-1200.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icon-32.png">
+<link rel="apple-touch-icon" href="../assets/images/icon-180.png">
+<meta name="theme-color" content="#0B0F14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  .wk { max-width: 480px; margin: 0 auto; padding: 22px 20px 40px; }
+  .wk__brand { margin: 0 0 22px; font-size: 20px; }
+  .wk__brand a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+  .wk__brand a:hover { text-decoration: none; }
+  .wk__brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .wk h1 { font-size: clamp(29px, 8vw, 38px); font-weight: 900; line-height: 1.12; margin: 0 0 12px; }
+  .wk__lede { font-size: 17px; line-height: 1.5; margin: 0 0 22px; color: var(--ink-soft); }
+  .wk [hidden] { display: none !important; }
+  .field { margin: 0 0 16px; position: relative; }
+  .field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .field input { width: 100%; font: inherit; font-size: 17px; padding: 14px; color: var(--ink);
+                 background: var(--bg-elevated); border: 1px solid var(--ink-faint); border-radius: var(--radius-sm); }
+  .field input:focus-visible, .hit:focus-visible, .wk .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .hits { margin: 6px 0 0; padding: 4px; list-style: none; background: var(--bg-elevated);
+          border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+  .hit { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0;
+         padding: 10px; border-radius: 8px; cursor: pointer; }
+  .hit:hover { background: var(--teal-tint); }
+  .hit small { display: block; color: var(--ink-soft); font-size: 14px; }
+  .hits__none { padding: 10px; font-size: 15px; color: var(--ink-soft); }
+  .trap { position: absolute; left: -9999px; }
+  .wk .btn { width: 100%; justify-content: center; font-size: 17px; padding-block: 16px; border: 0; cursor: pointer; }
+  .wk .btn[disabled] { opacity: .6; cursor: default; }
+  .wk__fine { font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin: 12px 0 0; }
+  .wk__error { margin: 12px 0 0; font-weight: 600; font-size: 15px; color: #B3261E; }
+  @media (prefers-color-scheme: dark) { .wk__error { color: #FF9A8F; } }
+  .sample { margin: 34px 0 0; }
+  .sample h2 { font-size: 20px; margin: 0 0 10px; }
+  .sample__card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
+  .sample__card strong { display: block; font-family: var(--font-head); font-size: 18px; margin-bottom: 8px; }
+  .sample__card p { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
+  .sample__card p:last-child { margin: 0; }
+  .wk__foot { margin-top: 34px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+  .wk__foot a { color: var(--ink-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="wk">
+  <p class="wk__brand"><a href="https://boardcall.app/"><img src="../assets/images/icon-180.png" alt="" width="36" height="36">Boardcall</a></p>
+
+  <!-- Signup, and "change break" (which reuses the picker without the email field). -->
+  <section id="join">
+    <h1 id="title">Is your break worth it this weekend?</h1>
+    <p class="wk__lede" id="lede">One free email every Thursday evening: worth going or save the drive, and the best hours if it's on. Works on any phone.</p>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="break">Your break</label>
+        <input id="break" type="text" autocomplete="off" autocapitalize="words" spellcheck="false"
+               placeholder="Search 435 breaks" aria-controls="hits" aria-describedby="picked">
+        <span id="picked" class="wk__fine" hidden></span>
+        <ul id="hits" class="hits" hidden></ul>
+      </div>
+      <div class="field" id="emailField">
+        <label for="email">Your email</label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="trap" aria-hidden="true"><label>Company<input id="company" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn--primary" id="go" type="submit">Send me the weekend call</button>
+      <p class="wk__error" id="error" role="alert" hidden></p>
+    </form>
+    <p class="wk__fine" id="promise">You'll get a link to confirm first, then two short extra emails in the first week or so. Unsubscribe in one tap, and that deletes your address. We don't sell it, share it for ads, or track what you open. <a href="https://boardcall.app/privacy/">Privacy</a></p>
+
+    <div class="sample" id="sample">
+      <h2>What lands on Thursday</h2>
+      <div class="sample__card">
+        <strong>Your break: worth going Saturday, 7–9am</strong>
+        <p>Saturday: waist to chest high and glassy. Bring a fish or mid-length.</p>
+        <p>Sunday: knee to waist high and choppy. Bring a longboard or soft-top.</p>
+        <p class="wk__fine">An example, not a forecast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Everything reached from an email. -->
+  <section id="note" aria-live="polite" hidden>
+    <h1 id="noteTitle"></h1>
+    <p class="wk__lede" id="noteText"></p>
+    <button class="btn btn--primary" id="noteGo" type="button" hidden></button>
+    <a class="btn btn--primary" id="noteApp" hidden
+       href="https://apps.apple.com/app/apple-store/id6798369030?pt=128972342&amp;ct=weekend_page&amp;mt=8">Get the daily call on iPhone, free</a>
+    <p class="wk__error" id="noteError" role="alert" hidden></p>
+  </section>
+
+  <noscript><p class="wk__error">This page needs JavaScript to sign you up.</p></noscript>
+
+  <footer class="wk__foot">
+    <a href="https://boardcall.app/">boardcall.app</a> · <a href="https://boardcall.app/breaks/">Break guides</a> · <a href="https://boardcall.app/privacy/">Privacy</a>
+    <p class="wk__fine">Wave and wind data from <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), adjusted for each break. US tides from NOAA.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var API = LOCAL ? "/api" : "https://erzfcqlnezmufmtyejvv.supabase.co/functions/v1/weekend-call";
+  var ERRORS = {
+    email: "That email address doesn't look right.",
+    break: "Pick your break from the list.",
+    too_many: "That's a few tries today. Check your inbox and spam folder, or try again tomorrow.",
+    busy: "We've hit today's limit for new signups. Please try again tomorrow.",
+    closed: "Signups aren't open yet. Check back soon.",
+    link: "That link has expired or didn't come through whole. Sign up again and we'll send a new one.",
+    gone: "You're not on the list any more, so there's nothing to change.",
+    other: "That didn't go through. Check your connection and try again."
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var spots = [], picked = null, changing = null;
+
+  function call(body) {
+    return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (b) { return r.ok ? b : Promise.reject(b.error); }); });
+  }
+  function message(code) { return ERRORS[code] || ERRORS.other; }
+  function show(el, text) { el.textContent = text || ""; el.hidden = !text; }
+
+  // Same folding as the app's search: accents and apostrophes don't matter.
+  function fold(s) { return s.normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "").toLowerCase(); }
+
+  function pick(row) {
+    picked = row;
+    $("break").value = row[1];
+    show($("picked"), row[2]);
+    $("hits").hidden = true;
+    show($("error"));
+  }
+  function search() {
+    var words = fold($("break").value).split(/[\s,]+/).filter(Boolean), list = $("hits");
+    picked = null; show($("picked"));
+    list.textContent = "";
+    if (!words.length) { list.hidden = true; return; }
+    var hits = spots.map(function (row) {
+      var name = fold(row[1]), all = name + " " + fold(row[2]);
+      if (!words.every(function (w) { return all.indexOf(w) >= 0; })) return null;
+      return { row: row, rank: name.indexOf(words[0]) === 0 ? 0 : name.indexOf(words[0]) > 0 ? 1 : 2 };
+    }).filter(Boolean).sort(function (a, b) { return a.rank - b.rank; }).slice(0, 6);
+    hits.forEach(function (hit) {
+      var li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small");
+      b.type = "button"; b.className = "hit"; b.textContent = hit.row[1]; s.textContent = hit.row[2];
+      b.appendChild(s); b.addEventListener("click", function () { pick(hit.row); $("break").focus(); });
+      li.appendChild(b); list.appendChild(li);
+    });
+    if (!hits.length) {
+      var none = document.createElement("li");
+      none.className = "hits__none"; none.textContent = "No break by that name. Try the town or the nearest known break.";
+      list.appendChild(none);
+    }
+    list.hidden = false;
+  }
+
+  function note(title, text, app) {
+    $("join").hidden = true; $("note").hidden = false;
+    $("noteTitle").textContent = title; $("noteText").textContent = text;
+    $("noteGo").hidden = true; show($("noteError")); $("noteApp").hidden = !app;
+    window.scrollTo(0, 0);
+  }
+  // Confirm and unsubscribe wait for a tap: mail scanners open links on their own.
+  function ask(title, text, label, body, done) {
+    note(title, text);
+    var go = $("noteGo");
+    go.textContent = label; go.hidden = false;
+    go.onclick = function () {
+      go.disabled = true; show($("noteError"));
+      call(body).then(done).catch(function (e) { go.disabled = false; show($("noteError"), message(e)); });
+    };
+  }
+
+  $("break").addEventListener("input", search);
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("email").value.trim(), go = $("go");
+    // One exact name typed in full counts as picking it.
+    if (!picked) {
+      var typed = fold($("break").value.trim());
+      var same = spots.filter(function (r) { return fold(r[1]) === typed; });
+      if (same.length === 1) pick(same[0]);
+    }
+    if (!picked) { show($("error"), ERRORS.break); $("break").focus(); return; }
+    if (!changing && !/^\S+@\S+\.\S+$/.test(email)) { show($("error"), ERRORS.email); $("email").focus(); return; }
+    go.disabled = true; show($("error"));
+    var name = picked[1];
+    var source = (new URLSearchParams(location.search).get("s") || "site").slice(0, 24);
+    call(changing ? { action: "change", token: changing, spotId: picked[0] }
+                  : { action: "subscribe", email: email, spotId: picked[0], source: source, company: $("company").value })
+      .then(function () {
+        if (changing) note("Done. You're on for " + name + ".", "Its call is on the way to your inbox.");
+        else note("Check your inbox", "We sent a link to " + email + ". Tap it and the call for " + name + " follows straight away. If it isn't there in a minute, look in spam.");
+      })
+      .catch(function (code) { go.disabled = false; show($("error"), message(code)); });
+  });
+
+  // Links in the emails: /weekend/#<action>=<token>.
+  function route() {
+    var m = location.hash.match(/^#(confirm|unsubscribe|change|keep|right|off)=([A-Za-z0-9._%-]+)$/);
+    if (!m) return;
+    var action = m[1], token = decodeURIComponent(m[2]);
+    history.replaceState(null, "", location.pathname + location.search);
+    if (action === "confirm") {
+      ask("One tap to go", "Confirm and we'll send the first call now, then one every Thursday evening.", "Yes, send me the call",
+        { action: "confirm", token: token }, function (r) {
+          note("You're on for " + r.name + ".", "Your first call is on its way. If it lands in spam, move it to your inbox so Thursday's doesn't.", true);
+        });
+    } else if (action === "unsubscribe") {
+      ask("Stop the weekend call?", "This deletes your email address from our list.", "Unsubscribe",
+        { action: "unsubscribe", token: token }, function () { note("Done", "Your address is deleted and no more emails will come."); });
+    } else if (action === "change") {
+      changing = token;
+      $("title").textContent = "Change your break"; $("lede").textContent = "Pick the new one and we'll send its call now.";
+      $("emailField").hidden = $("promise").hidden = $("sample").hidden = true;
+      $("go").textContent = "Switch to this break";
+    } else {
+      note(action === "keep" ? "Good, we'll keep them coming." : "Thanks, that helps.", "Saving\u2026");
+      call({ action: "answer", token: token, answer: action }).then(function () {
+        $("noteText").textContent = action === "keep" ? "Next one on Thursday evening."
+          : action === "right" ? "We keep a count for each break, with no name on it."
+          : "We keep a count for each break, and the ones that keep missing get corrected.";
+      }).catch(function (e) { note("That didn't save", message(e)); });
+    }
+  }
+
+  fetch("spots.json").then(function (r) { return r.json(); }).then(function (rows) {
+    spots = rows;
+    $("break").placeholder = "Search " + rows.length + " breaks";
+    var b = new URLSearchParams(location.search).get("b");
+    var row = b && rows.filter(function (r) { return r[0] === b; })[0];
+    if (row && !changing) pick(row);
+    else if ($("break").value) search();
+  }).catch(function () { show($("error"), "The list of breaks didn't load. Refresh to try again."); });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
