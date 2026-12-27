@@ -103,7 +103,9 @@ strong { color: var(--ink); }
 /* The link colour above out-ranks the button's, which left the nav's own
    "Get the app" as grey text on teal. */
 .nav__links a.btn--primary { color: #fff; }
-@media (max-width: 720px) { .nav__links { display: none; } }
+/* Phones and narrow tablets have no room for the text links (the homepage's
+   seven need about 800px), but the download button stays. */
+@media (max-width: 860px) { .nav__links a:not(.btn) { display: none; } }
 
 /* Buttons */
 .btn {
