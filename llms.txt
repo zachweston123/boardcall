@@ -11,6 +11,7 @@ Facts on this page were checked on December 27, 2026, against the version on the
 - [Boardcall: surf forecast app that picks your board](https://boardcall.app/): the homepage, with screenshots, how the board pick is calculated, and an FAQ (summarized below).
 - [Surf break guides](https://boardcall.app/breaks/): a page for every one of the app's 435 breaks: when it works (swell direction, offshore wind, tide where researched), break type, local tips and etiquette, drawn from the app's own break catalog, most with a credited photo. Region pages list the breaks in each state or country, under "Break guides" below.
 - [Surfboard volume calculator](https://boardcall.app/tools/surfboard-volume-calculator.html): a target volume from weight, skill, wave size and swell period, worked out the way the app's board engine does it.
+- [Boardcall in Claude and ChatGPT](https://boardcall.app/connect/): a free connector (MCP server, `https://mcp.boardcall.app/mcp`, no sign-in) that gives the surf call for today or tomorrow at 435 breaks, picks from the boards you describe, and works out board volume.
 - [Today's Break of the Day](https://boardcall.app/today/): the break Boardcall picked as today's best worldwide, updated each morning.
 
 ## App

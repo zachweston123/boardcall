@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core pages -->
   <url><loc>https://boardcall.app/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://boardcall.app/connect/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://boardcall.app/privacy/</loc></url>
   <url><loc>https://boardcall.app/terms/</loc></url>
   <url><loc>https://boardcall.app/support/</loc></url>
