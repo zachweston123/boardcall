@@ -147,6 +147,10 @@ def main():
             "overhead" if f < 9 else "well overhead" if f < 12 else "double overhead plus"
         )
     day, region = e(call.get("day")), e(call.get("region"))
+    try:
+        day_long = datetime.date.fromisoformat(call.get("day") or "").strftime("%A, %B %-d")
+    except ValueError:
+        day_long = day
     verdict = (call.get("verdict") or "fun").lower()
     read, caption = e(call.get("read")), call.get("caption") or ""
     face, period, windkt = call.get("faceFt"), call.get("periodS"), call.get("windKt")
@@ -198,17 +202,21 @@ def main():
         'or skip the day.</p>'
     )
 
+    pill_ink = "#fff" if verdict == "skip" else "#0B0F14"
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
 <title>Break of the Day: {e(name)} &middot; Boardcall</title>
-<meta name="description" content="Boardcall's Break of the Day for {day}: {e(name)}, {region}. Verdict {verdict.upper()}.">
+<meta name="description" content="Boardcall's Break of the Day for {day_long}: {e(name)}, {region}. Verdict {verdict.upper()}.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boardcall">
 <meta property="og:title" content="Break of the Day: {e(name)} &middot; Boardcall">
-<meta property="og:description" content="Verdict {verdict.upper()} for {day}: {e(name)}, {region}.">
+<meta property="og:description" content="Verdict {verdict.upper()} for {day_long}: {e(name)}, {region}.">
 <meta property="og:url" content="https://boardcall.app/today/">
 <meta property="og:image" content="https://boardcall.app/assets/images/og-icon-1200.png">
 <meta name="twitter:card" content="summary">
@@ -220,13 +228,14 @@ body{{font:17px/1.6 ui-rounded,system-ui,-apple-system,sans-serif;max-width:40re
 .eyebrow{{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:0 0 .5rem}}
 h1{{font-size:1.75rem;line-height:1.15;margin:0 0 .2rem;text-wrap:balance}}
 p.region{{margin:0 0 1rem;opacity:.75}}
-.verdict{{display:inline-block;color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.09em;
+.verdict{{display:inline-block;color:{pill_ink};font-weight:700;font-size:.78rem;letter-spacing:.09em;
  text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;background:var(--{verdict})}}
 .read{{font-size:1.1rem;margin:.9rem 0 1.4rem}}
 dl{{margin:0 0 1.6rem;border-top:1px solid rgba(128,128,128,.3)}}
 .row{{display:flex;gap:1rem;padding:.5rem 0;border-bottom:1px solid rgba(128,128,128,.3)}}
 dt{{flex:0 0 7.5rem;opacity:.65;margin:0}}
 dd{{margin:0}}
+p{{text-wrap:pretty}}
 h2{{font-size:1rem;letter-spacing:.04em;text-transform:uppercase;opacity:.6;margin:2rem 0 .6rem}}
 canvas{{width:100%;height:auto;border-radius:12px;display:block}}
 img.story{{width:min(100%,20rem);height:auto;border-radius:12px;display:block;background:#375960}}
@@ -234,7 +243,7 @@ code.link{{font:13px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;opaci
 pre{{white-space:pre-wrap;word-wrap:break-word;font:15px/1.55 ui-monospace,Menlo,monospace;
  background:rgba(128,128,128,.12);border-radius:12px;padding:1rem;margin:0 0 .75rem}}
 button,a.btn{{font:600 16px/1 ui-rounded,system-ui,sans-serif;border:0;border-radius:10px;
- padding:.85rem 1.2rem;background:#1F6F78;color:#fff;cursor:pointer;display:inline-block;
+ padding:.85rem 1.2rem;min-height:44px;background:#1F6F78;color:#fff;cursor:pointer;display:inline-block;
  text-decoration:none;margin:0 .5rem .5rem 0}}
 button:focus-visible,a.btn:focus-visible{{outline:3px solid #1F6F78;outline-offset:2px}}
 .warn{{background:rgba(232,115,74,.15);border-radius:10px;padding:.9rem 1rem}}
@@ -247,7 +256,7 @@ footer{{margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(128,128,128
 </head>
 <body>
 
-<p class="eyebrow">Boardcall &middot; Break of the Day &middot; {day}</p>
+<p class="eyebrow">Boardcall &middot; Break of the Day &middot; {day_long}</p>
 <h1>{e(name)}</h1>
 <p class="region">{region}</p>
 <p><span class="verdict">{verdict}</span></p>
@@ -394,6 +403,10 @@ var DATA = {json.dumps({
 // since a fetcher reading the HTML runs none of this.
 (function () {{
   if (!window.fetch || !BAKED_DAY) return;
+  function longDay(iso) {{
+    return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US",
+      {{weekday: "long", month: "long", day: "numeric", timeZone: "UTC"}});
+  }}
   var ctl = ("AbortController" in window) ? new AbortController() : null;
   if (ctl) setTimeout(function () {{ ctl.abort(); }}, 6000);
   fetch({json.dumps(FEED)}, ctl ? {{signal: ctl.signal}} : undefined)
@@ -409,7 +422,7 @@ var DATA = {json.dumps({
       var head = document.createElement("strong");
       head.textContent = "Do not post this — the page is a day behind.";
       var rest = document.createElement("span");
-      rest.textContent = "It was built for " + BAKED_DAY + " and today's pick is " +
+      rest.textContent = "It was built for " + longDay(BAKED_DAY) + " and today's pick is " +
         c.name + (c.region ? " (" + c.region + ")" : "") + ". The card, caption, " +
         "story and conditions below are still yesterday's, so the research prompt will " +
         "name the wrong break too. Tell Zach the rebuild stopped.";

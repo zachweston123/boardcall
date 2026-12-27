@@ -18,7 +18,9 @@
 
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icon-32.png">
 <link rel="apple-touch-icon" href="../assets/images/icon-180.png">
-<meta name="theme-color" content="#0B0F14">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://erzfcqlnezmufmtyejvv.supabase.co" crossorigin>
@@ -75,6 +77,8 @@
   .ig__shot img { border-radius: 28px; box-shadow: var(--shadow); border: 1px solid var(--border); }
   .ig__foot { margin-top: 30px; text-align: center; font-size: 14px; color: var(--ink-faint); }
   .ig__foot a { color: var(--ink-soft); font-weight: 600; }
+  .ig__brand a { min-height: 44px; }
+  .ig__foot a { display: inline-block; padding: 12px 4px; }
 </style>
 </head>
 <body>

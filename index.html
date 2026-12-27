@@ -23,7 +23,9 @@
 
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icon-32.png">
 <link rel="apple-touch-icon" href="assets/images/icon-180.png">
-<meta name="theme-color" content="#0B0F14">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -151,7 +153,7 @@
 
 <header class="nav">
   <div class="wrap nav__inner">
-    <a href="/" class="nav__brand"><img src="assets/images/icon-512.png" alt="Boardcall icon"> Boardcall</a>
+    <a href="/" class="nav__brand"><img src="assets/images/icon-512.png" alt="Boardcall icon" width="32" height="32"> Boardcall</a>
     <nav class="nav__links">
       <a href="#how-it-works">How it works</a>
       <a href="#screenshots">Screenshots</a>
@@ -173,38 +175,18 @@
     <div>
       <span class="eyebrow">Free surf forecast app for iPhone &amp; iPad</span>
       <h1>Stop reading swell charts. Just find out which board to grab.</h1>
-      <p class="lede">Boardcall is the surf forecast app that ends the guessing: every morning it reads swell, wind and tide at your break and tells you — in plain English — whether it's worth going, and which board from <em>your own quiver</em> to bring.</p>
+      <p class="lede">Every morning Boardcall reads swell, wind and tide at your break, tells you in plain English whether it's worth going, and picks a board from <em>your own quiver</em>.</p>
       <div class="btn-row">
         <a href="https://apps.apple.com/us/app/boardcall-surf-report-tides/id6798369030?pt=128972342&amp;ct=web_home&amp;mt=8" class="btn btn--primary">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.98-.15 1.92-.75 3.29-.68 1.64.13 2.87.78 3.68 1.95-3.32 1.99-2.78 6.35.56 7.62-.61 1.55-1.4 3.08-2.6 3.28ZM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.19-2.03 4.42-3.74 4.25Z"/></svg>
           Download on the App Store
         </a>
-        <a href="#how-it-works" class="btn btn--ghost">See how it works</a>
+        <a href="#how-it-works" class="hero__more">See how it works</a>
       </div>
-      <div class="badges">
-        <span class="badge" aria-label="5.0 out of 5 on the App Store">★ 5.0 on the App Store</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Free, no account</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>400+ breaks worldwide</span>
-        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No location tracking</span>
-      </div>
+      <p class="trust">Free on iPhone and iPad, with no account. More than 400 breaks, and Boardcall never asks for your location. Rated 5.0 on the App Store.</p>
     </div>
     <div class="hero__phone">
-      <img src="assets/images/01-today-captioned-web.png" alt="Boardcall app Today screen showing a plain-English surf report, a fun verdict badge, and the recommended board to bring" width="360" loading="eager">
-    </div>
-  </div>
-</section>
-
-<!-- DOWNLOAD -->
-<section class="section--tight" id="download">
-  <div class="wrap text-center">
-    <span class="eyebrow">Get Boardcall</span>
-    <h2>One download. No account. Every board pick, every spot, free.</h2>
-    <p class="lede center">Boardcall is free on the App Store for iPhone and iPad — no subscription needed, no ads, no account required. Add your boards once, pick a home break from the more than 400 built in, and get your first briefing in under a minute.</p>
-    <div class="btn-row" style="justify-content:center; margin-top:28px;">
-      <a href="https://apps.apple.com/us/app/boardcall-surf-report-tides/id6798369030?pt=128972342&amp;ct=web_home&amp;mt=8" class="btn btn--primary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.98-.15 1.92-.75 3.29-.68 1.64.13 2.87.78 3.68 1.95-3.32 1.99-2.78 6.35.56 7.62-.61 1.55-1.4 3.08-2.6 3.28ZM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.19-2.03 4.42-3.74 4.25Z"/></svg>
-          Download Boardcall — Free
-        </a>
+      <img src="assets/images/hero-today.png" width="660" height="1434" fetchpriority="high" alt="Boardcall on iPhone: a FUN verdict for Nosara, chest to shoulder high and clean, and the 5'10&quot; fish to bring">
     </div>
   </div>
 </section>
@@ -212,17 +194,16 @@
 <!-- SCREENSHOTS -->
 <section class="section" id="screenshots">
   <div class="wrap">
-    <div class="text-center">
-      <span class="eyebrow">Inside the app</span>
+    <div>
       <h2>Everything you need for a six-second decision</h2>
-      <p class="lede center">One screen for today's call, one for the detail behind it, one for the week ahead, one for the whole map, one for your quiver. No dashboards to interpret.</p>
+      <p class="lede">One screen for today's call, one for the detail behind it, one for the week ahead, one for the whole map, one for your quiver. No dashboards to interpret.</p>
     </div>
-    <div class="shots" role="list">
-      <figure class="shot" role="listitem"><img src="assets/images/01-today-captioned-web.png" alt="Today screen: a fun verdict, a plain-English surf report and the board to bring, with the reason" loading="lazy"></figure>
-      <figure class="shot" role="listitem"><img src="assets/images/02-conditions-captioned-web.png" alt="Conditions card with swell, wind, buoy and tide readings, and the day's tide chart opened" loading="lazy"></figure>
-      <figure class="shot" role="listitem"><img src="assets/images/03-forecast-captioned-web.png" alt="Seven-day surf forecast with a recommended board for each day" loading="lazy"></figure>
-      <figure class="shot" role="listitem"><img src="assets/images/04-map-captioned-web.png" alt="Map of surf breaks ranked by current conditions for the user's quiver" loading="lazy"></figure>
-      <figure class="shot" role="listitem"><img src="assets/images/05-quiver-captioned-web.png" alt="Quiver screen listing the user's own surfboards with real dimensions and volume" loading="lazy"></figure>
+    <div class="shots" role="list" tabindex="0" aria-label="App screenshots">
+      <figure class="shot" role="listitem"><img src="assets/images/01-today-captioned-web.png" width="440" height="956" alt="Today screen: a fun verdict, a plain-English surf report and the board to bring, with the reason" loading="lazy"></figure>
+      <figure class="shot" role="listitem"><img src="assets/images/02-conditions-captioned-web.png" width="440" height="956" alt="Conditions card with swell, wind, buoy and tide readings, and the day's tide chart opened" loading="lazy"></figure>
+      <figure class="shot" role="listitem"><img src="assets/images/03-forecast-captioned-web.png" width="440" height="956" alt="Seven-day surf forecast with a recommended board for each day" loading="lazy"></figure>
+      <figure class="shot" role="listitem"><img src="assets/images/04-map-captioned-web.png" width="440" height="956" alt="Map of surf breaks ranked by current conditions for the user's quiver" loading="lazy"></figure>
+      <figure class="shot" role="listitem"><img src="assets/images/05-quiver-captioned-web.png" width="440" height="956" alt="Quiver screen listing the user's own surfboards with real dimensions and volume" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -230,10 +211,9 @@
 <!-- HOW IT WORKS -->
 <section class="section" id="how-it-works" style="background:var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
   <div class="wrap">
-    <div class="text-center">
-      <span class="eyebrow">How it works</span>
+    <div>
       <h2>Real board math, plain-English delivery</h2>
-      <p class="lede center">Boardcall isn't a generic wave-height widget. It runs your actual boards through the actual physics, then writes the answer like a friend who already checked would tell you.</p>
+      <p class="lede">Boardcall isn't a generic wave-height widget. It runs your actual boards through the actual physics, then writes the answer like a friend who already checked would tell you.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -253,7 +233,7 @@
       </div>
     </div>
 
-    <div style="margin-top:64px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+    <div class="split">
       <div>
         <h3 style="font-size:22px;">A straight verdict, every day</h3>
         <p>No forecast app tells you whether it's actually worth the drive. Boardcall does, in four words, with a safety gate that never oversells a day beyond your stated skill level.</p>
@@ -276,35 +256,55 @@
 <!-- GUIDES (populated after keyword workflow) -->
 <section class="section" id="guides">
   <div class="wrap">
-    <div class="text-center">
-      <span class="eyebrow">Guides</span>
+    <div>
       <h2>Answers surfers actually search for</h2>
-      <p class="lede center">Real guidance on board sizing, wetsuit thickness, and reading a forecast — with a note on how Boardcall does each one automatically.</p>
+      <p class="lede">Real guidance on board sizing, wetsuit thickness, and reading a forecast — with a note on how Boardcall does each one automatically.</p>
     </div>
     <div class="cards" id="guides-grid">
       <a class="card" href="tools/surfboard-volume-calculator.html"><span class="card__kicker">Free tool</span><h3>Surfboard Volume Calculator</h3><p>Enter your weight, skill and today's wave size to get the volume you need, then check any board against it. Runs the same math as the app.</p></a>
-      <a class="card" href="breaks/"><span class="card__kicker">Break guides</span><h3>When Is Your Break Good?</h3><p>Swell direction, offshore wind, best tide, parking and etiquette for 20 well-known breaks, from Trestles to Uluwatu.</p></a>
-      <a class="card" href="guides/surfboard-recommendation-app.html"><span class="card__kicker">Guide</span><h3>What a Surfboard Recommendation App Should Actually Do</h3><p>A real surfboard recommendation app matches your actual board's volume to today's waves — not a quiz. See how Boardcall'&hellip;</p></a>
-<a class="card" href="guides/which-surfboard-should-i-ride-today.html"><span class="card__kicker">Guide</span><h3>Which Surfboard Should I Ride Today? A Surfer's Actual Decision Framework</h3><p>Which surfboard should I ride today? Use the actual wave face, period, wind and board volume method surfers rely on, the&hellip;</p></a>
-<a class="card" href="guides/surfboard-volume-chart-by-weight-and-skill-level.html"><span class="card__kicker">Guide</span><h3>Surfboard Volume Chart by Weight and Skill Level</h3><p>Use our surfboard volume chart by weight and skill level, then learn why wave size and period shift your target by 6-45%&hellip;</p></a>
-<a class="card" href="guides/signs-your-surfboard-has-wrong-volume.html"><span class="card__kicker">Guide</span><h3>Signs Your Surfboard Has Too Much or Too Little Volume</h3><p>The real signs your surfboard has too much or too little volume, plus how to calculate the exact volume you need and why&hellip;</p></a>
-<a class="card" href="guides/is-it-safe-for-beginners-to-surf-overhead-waves.html"><span class="card__kicker">Guide</span><h3>Is It Safe for a Beginner to Surf Overhead Waves?</h3><p>Is it safe for a beginner to surf overhead waves? The honest risk breakdown, plus how Boardcall caps your verdict to you&hellip;</p></a>
-<a class="card" href="guides/how-do-i-know-if-the-waves-are-too-big-for-me.html"><span class="card__kicker">Guide</span><h3>How Do I Know If the Waves Are Too Big for Me?</h3><p>How do I know if the waves are too big for me? A real self-check on the lineup, your recent sessions, and an honest skil&hellip;</p></a>
-<a class="card" href="guides/wave-height-guide-feet-to-body-parts.html"><span class="card__kicker">Guide</span><h3>How Many Feet Is Chest High, Waist High, and Shoulder High Surf?</h3><p>How many feet is chest high, waist high, or shoulder high? A clear, defensible feet-to-body-part table — plus a free app&hellip;</p></a>
-<a class="card" href="guides/surf-forecast-app-no-account.html"><span class="card__kicker">Guide</span><h3>The Case for a Surf Forecast App With No Account</h3><p>Want a real surf forecast app with no account, login, or password? See exactly what data Boardcall keeps on your phone (&hellip;</p></a>
-<a class="card" href="guides/free-surfline-alternative.html"><span class="card__kicker">Guide</span><h3>Free Surfline Alternative: What You Actually Get for $0</h3><p>Free Surfline alternative? See what Surfline actually paywalls, what's genuinely free elsewhere, and how Boardcall gives&hellip;</p></a>
-<a class="card" href="guides/how-cold-is-too-cold-to-surf-without-a-wetsuit.html"><span class="card__kicker">Guide</span><h3>How Cold Is Too Cold to Surf Without a Wetsuit?</h3><p>How cold is too cold to surf without a wetsuit? Real water-temp thresholds, hypothermia signs, and how Boardcall gives y&hellip;</p></a>
-<a class="card" href="guides/switching-from-surfline.html"><span class="card__kicker">Guide</span><h3>Switching From Surfline? Here's What Changes, and What You Gain</h3><p>Switching from Surfline? Boardcall turns twelve numbers into one call and names the board off your own rack. Here's wher&hellip;</p></a>
+      <a class="card" href="breaks/"><span class="card__kicker">Break guides</span><h3>When Is Your Break Good?</h3><p>Swell direction, offshore wind, best tide, parking and etiquette for more than 400 breaks, from Trestles to Uluwatu.</p></a>
+      <a class="card" href="guides/surfboard-recommendation-app.html"><span class="card__kicker">Guide</span><h3>What a Surfboard Recommendation App Should Actually Do</h3><p>A real surfboard recommendation app matches your actual board's volume to today's waves — not a quiz. See how&hellip;</p></a>
+<a class="card" href="guides/which-surfboard-should-i-ride-today.html"><span class="card__kicker">Guide</span><h3>Which Surfboard Should I Ride Today? A Surfer's Actual Decision Framework</h3><p>Which surfboard should I ride today? Use the actual wave face, period, wind and board volume method surfers rely on&hellip;</p></a>
+<a class="card" href="guides/surfboard-volume-chart-by-weight-and-skill-level.html"><span class="card__kicker">Guide</span><h3>Surfboard Volume Chart by Weight and Skill Level</h3><p>Use our surfboard volume chart by weight and skill level, then learn why wave size and period shift your target by&hellip;</p></a>
+<a class="card" href="guides/signs-your-surfboard-has-wrong-volume.html"><span class="card__kicker">Guide</span><h3>Signs Your Surfboard Has Too Much or Too Little Volume</h3><p>The real signs your surfboard has too much or too little volume, plus how to calculate the exact volume you need and&hellip;</p></a>
+<a class="card" href="guides/is-it-safe-for-beginners-to-surf-overhead-waves.html"><span class="card__kicker">Guide</span><h3>Is It Safe for a Beginner to Surf Overhead Waves?</h3><p>Is it safe for a beginner to surf overhead waves? The honest risk breakdown, plus how Boardcall caps your verdict to&hellip;</p></a>
+<a class="card" href="guides/how-do-i-know-if-the-waves-are-too-big-for-me.html"><span class="card__kicker">Guide</span><h3>How Do I Know If the Waves Are Too Big for Me?</h3><p>How do I know if the waves are too big for me? A real self-check on the lineup, your recent sessions, and an honest&hellip;</p></a>
+<a class="card" href="guides/wave-height-guide-feet-to-body-parts.html"><span class="card__kicker">Guide</span><h3>How Many Feet Is Chest High, Waist High, and Shoulder High Surf?</h3><p>How many feet is chest high, waist high, or shoulder high? A clear, defensible feet-to-body-part table — plus a free&hellip;</p></a>
+<a class="card" href="guides/surf-forecast-app-no-account.html"><span class="card__kicker">Guide</span><h3>The Case for a Surf Forecast App With No Account</h3><p>Want a real surf forecast app with no account, login, or password? See exactly what data Boardcall keeps on your phone&hellip;</p></a>
+<a class="card" href="guides/free-surfline-alternative.html"><span class="card__kicker">Guide</span><h3>Free Surfline Alternative: What You Actually Get for $0</h3><p>Free Surfline alternative? See what Surfline actually paywalls, what's genuinely free elsewhere, and how Boardcall&hellip;</p></a>
+<a class="card" href="guides/how-cold-is-too-cold-to-surf-without-a-wetsuit.html"><span class="card__kicker">Guide</span><h3>How Cold Is Too Cold to Surf Without a Wetsuit?</h3><p>How cold is too cold to surf without a wetsuit? Real water-temp thresholds, hypothermia signs, and how Boardcall gives&hellip;</p></a>
+<a class="card" href="guides/switching-from-surfline.html"><span class="card__kicker">Guide</span><h3>Switching From Surfline? Here's What Changes, and What You Gain</h3><p>Switching from Surfline? Boardcall turns twelve numbers into one call and names the board off your own rack. Here's&hellip;</p></a>
     </div>
-    <p class="center" style="margin-top:28px; font-size:14.5px; line-height:1.9;"><strong>Break guides:</strong> <a href="breaks/trestles-lowers.html">Lower Trestles</a> · <a href="breaks/san-onofre.html">San Onofre (Old Man&#x27;s)</a> · <a href="breaks/doheny-state-beach.html">Doheny State Beach</a> · <a href="breaks/huntington-pier.html">Huntington Beach Pier</a> · <a href="breaks/blacks-beach.html">Black&#x27;s Beach</a> · <a href="breaks/malibu-surfrider.html">Malibu (Surfrider)</a> · <a href="breaks/rincon.html">Rincon</a> · <a href="breaks/steamer-lane.html">Steamer Lane</a> · <a href="breaks/pleasure-point.html">Pleasure Point</a> · <a href="breaks/ocean-beach-sf.html">Ocean Beach</a> · <a href="breaks/waikiki.html">Waikiki</a> · <a href="breaks/montauk-ditch.html">Ditch Plains</a> · <a href="breaks/outer-banks-buxton.html">Cape Hatteras (Buxton)</a> · <a href="breaks/cocoa-beach.html">Cocoa Beach</a> · <a href="breaks/new-smyrna-beach.html">New Smyrna Beach</a> · <a href="breaks/tofino-long-beach-bc.html">Tofino (Long Beach)</a> · <a href="breaks/noosa-first-point-au.html">Noosa (First Point)</a> · <a href="breaks/bells-beach-au.html">Bells Beach</a> · <a href="breaks/jeffreys-bay-za.html">Jeffreys Bay (Supertubes)</a> · <a href="breaks/uluwatu-id.html">Uluwatu</a></p>
+    <h3 class="breaks-title">Break guides</h3>
+    <ul class="break-links">
+      <li><a href="breaks/trestles-lowers.html">Lower Trestles</a></li>
+      <li><a href="breaks/san-onofre.html">San Onofre (Old Man&#x27;s)</a></li>
+      <li><a href="breaks/doheny-state-beach.html">Doheny State Beach</a></li>
+      <li><a href="breaks/huntington-pier.html">Huntington Beach Pier</a></li>
+      <li><a href="breaks/blacks-beach.html">Black&#x27;s Beach</a></li>
+      <li><a href="breaks/malibu-surfrider.html">Malibu (Surfrider)</a></li>
+      <li><a href="breaks/rincon.html">Rincon</a></li>
+      <li><a href="breaks/steamer-lane.html">Steamer Lane</a></li>
+      <li><a href="breaks/pleasure-point.html">Pleasure Point</a></li>
+      <li><a href="breaks/ocean-beach-sf.html">Ocean Beach</a></li>
+      <li><a href="breaks/waikiki.html">Waikiki</a></li>
+      <li><a href="breaks/montauk-ditch.html">Ditch Plains</a></li>
+      <li><a href="breaks/outer-banks-buxton.html">Cape Hatteras (Buxton)</a></li>
+      <li><a href="breaks/cocoa-beach.html">Cocoa Beach</a></li>
+      <li><a href="breaks/new-smyrna-beach.html">New Smyrna Beach</a></li>
+      <li><a href="breaks/tofino-long-beach-bc.html">Tofino (Long Beach)</a></li>
+      <li><a href="breaks/noosa-first-point-au.html">Noosa (First Point)</a></li>
+      <li><a href="breaks/bells-beach-au.html">Bells Beach</a></li>
+      <li><a href="breaks/jeffreys-bay-za.html">Jeffreys Bay (Supertubes)</a></li>
+      <li><a href="breaks/uluwatu-id.html">Uluwatu</a></li>
+    </ul>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="section" id="faq" style="background:var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
   <div class="wrap">
-    <div class="text-center">
-      <span class="eyebrow">FAQ</span>
+    <div>
       <h2>Common questions</h2>
     </div>
     <div class="faq" id="faq-list">
@@ -327,7 +327,7 @@
     <div class="cta-band">
       <h2>Your next surf check should take six seconds.</h2>
       <p class="lede center" style="color:rgba(255,255,255,0.85);">Free on the App Store. No account, no login, no location tracking — just your boards, your spot, and a straight answer every morning.</p>
-      <div class="btn-row" style="justify-content:center; margin-top:24px;">
+      <div class="btn-row" style="margin-top:24px;">
         <a href="https://apps.apple.com/us/app/boardcall-surf-report-tides/id6798369030?pt=128972342&amp;ct=web_home&amp;mt=8" class="btn btn--primary">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.98-.15 1.92-.75 3.29-.68 1.64.13 2.87.78 3.68 1.95-3.32 1.99-2.78 6.35.56 7.62-.61 1.55-1.4 3.08-2.6 3.28ZM12.03 7.25c-.15-2.23 1.66-4.09 3.74-4.25.29 2.19-2.03 4.42-3.74 4.25Z"/></svg>
           Download Boardcall — Free
@@ -343,7 +343,7 @@
   <div class="wrap">
     <div class="footer__inner">
       <div class="footer__col" style="max-width:280px;">
-        <div class="footer__brand"><img src="assets/images/icon-512.png" alt="Boardcall icon"> Boardcall</div>
+        <div class="footer__brand"><img src="assets/images/icon-512.png" alt="Boardcall icon" width="26" height="26"> Boardcall</div>
         <p style="font-size:14.5px; margin:0;">The surf forecast app that tells you which board to bring. Free on iPhone and iPad.</p>
       </div>
       <div class="footer__col">

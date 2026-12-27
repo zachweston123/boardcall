@@ -17,7 +17,9 @@
 
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icon-32.png">
 <link rel="apple-touch-icon" href="../assets/images/icon-180.png">
-<meta name="theme-color" content="#0B0F14">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -57,6 +59,8 @@
   .sample__card p:last-child { margin: 0; }
   .wk__foot { margin-top: 34px; text-align: center; font-size: 14px; color: var(--ink-soft); }
   .wk__foot a { color: var(--ink-soft); font-weight: 600; }
+  .wk__brand a { min-height: 44px; }
+  .wk__foot a { display: inline-block; padding: 12px 4px; }
 </style>
 </head>
 <body>
