@@ -205,12 +205,19 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Break of the Day: {e(name)} &middot; Boardcall</title>
 <meta name="description" content="Boardcall's Break of the Day for {day}: {e(name)}, {region}. Verdict {verdict.upper()}.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boardcall">
+<meta property="og:title" content="Break of the Day: {e(name)} &middot; Boardcall">
+<meta property="og:description" content="Verdict {verdict.upper()} for {day}: {e(name)}, {region}.">
+<meta property="og:url" content="https://boardcall.app/today/">
+<meta property="og:image" content="https://boardcall.app/assets/images/og-icon-1200.png">
+<meta name="twitter:card" content="summary">
 <style>
-:root{{color-scheme:light dark;--fire:#E8734A;--fun:#1F6F78;--marginal:#8A74BF;--skip:#6B7280}}
+:root{{color-scheme:light dark;--fire:#E8734A;--fun:#2FA66A;--marginal:#8A74BF;--skip:#6B7280}}
 *{{box-sizing:border-box}}
 body{{font:17px/1.6 ui-rounded,system-ui,-apple-system,sans-serif;max-width:40rem;
  margin:0 auto;padding:2rem 1.15rem 4rem}}
-.eyebrow{{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 .5rem}}
+.eyebrow{{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:0 0 .5rem}}
 h1{{font-size:1.75rem;line-height:1.15;margin:0 0 .2rem;text-wrap:balance}}
 p.region{{margin:0 0 1rem;opacity:.75}}
 .verdict{{display:inline-block;color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.09em;

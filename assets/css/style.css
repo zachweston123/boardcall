@@ -7,14 +7,14 @@
   --bg-elevated: #FFFFFF;
   --ink: #10161C;
   --ink-soft: #4B5560;
-  --ink-faint: #7A8590;
+  --ink-faint: #66707A;
   --border: rgba(16, 22, 28, 0.10);
   --teal: #1F6F78;
   --teal-dark: #164F56;
   --teal-tint: rgba(31, 111, 120, 0.08);
   --fire: #E8734A;
-  --fun: #1F6F78;
-  --marginal: #B8934A;
+  --fun: #2FA66A;
+  --marginal: #8A74BF;
   --skip: #6B7280;
   --cream: #F7F5F0;
   --shadow: 0 20px 60px -20px rgba(16, 22, 28, 0.25);
@@ -94,12 +94,15 @@ strong { color: var(--ink); }
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid var(--border);
 }
-.nav__inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; }
 .nav__brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 18px; color: var(--ink); }
 .nav__brand img { width: 32px; height: 32px; border-radius: 8px; }
 .nav__links { display: flex; align-items: center; gap: 28px; }
 .nav__links a { color: var(--ink-soft); font-weight: 600; font-size: 15px; }
 .nav__links a:hover { color: var(--ink); text-decoration: none; }
+/* The link colour above out-ranks the button's, which left the nav's own
+   "Get the app" as grey text on teal. */
+.nav__links a.btn--primary { color: #fff; }
 @media (max-width: 720px) { .nav__links { display: none; } }
 
 /* Buttons */
