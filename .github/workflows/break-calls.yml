@@ -1,8 +1,9 @@
 # Writes today's surf call into every break guide, as plain text in the page.
 #
-# The calls are worked out at 13:36 and 13:50 UTC (migration 0019). This runs
-# after that, three times, because GitHub's scheduled runs get delayed or
-# dropped. A run with nothing new commits nothing. If the feed is down or old,
+# Needs nobody: the calls are worked out on the server from 13:36 UTC (migration
+# 0019), with later attempts if the morning failed (0020). This runs after each
+# of those, because GitHub's scheduled runs get delayed or dropped. A run with
+# nothing new commits nothing, but does check that the live site caught up. If the feed is down or old,
 # the script fails and yesterday's pages stay up; a script in each page hides
 # any day that is already over at that break.
 name: Break calls
@@ -12,6 +13,8 @@ on:
     - cron: "12 14 * * *"
     - cron: "50 14 * * *"
     - cron: "40 15 * * *"
+    - cron: "50 17 * * *"
+    - cron: "50 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +34,7 @@ jobs:
       - name: Write the calls
         run: |
           # Only the last run insists on this morning's feed, so a late feed isn't a false alarm.
-          if [ "${{ github.event.schedule }}" = "40 15 * * *" ]; then
+          if [ "${{ github.event.schedule }}" = "50 20 * * *" ]; then
             python3 scripts/build-break-calls.py --require-today
           else
             python3 scripts/build-break-calls.py
@@ -48,13 +51,24 @@ jobs:
           git config user.email "noreply@boardcall.app"
           git add breaks
           git commit -qm "Break calls: $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash origin main
-          git push
+          # Another push can land at the same moment, so try a few times.
+          for i in 1 2 3; do
+            git pull -q --rebase --autostash origin main && git push -q && break
+            [ $i = 3 ] && exit 1
+            sleep 10
+          done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Ask Pages to rebuild
-        if: steps.commit.outputs.changed == 'true'
+      - name: Rebuild the live site until it matches
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # A push made with GITHUB_TOKEN doesn't start the Pages build by itself.
-        run: gh api --method POST "repos/${{ github.repository }}/pages/builds" --silent
+        # A push made with GITHUB_TOKEN doesn't start the Pages build by itself, and
+        # a build sometimes fails, so check the page people actually get.
+        run: |
+          live() { curl -sf -m 30 "https://boardcall.app/breaks/waikiki.html?check=$GITHUB_RUN_ID-$1" | cmp -s - breaks/waikiki.html; }
+          for i in 1 2 3; do
+            live $i-0 && echo "live site is current" && exit 0
+            gh api --method POST "repos/${{ github.repository }}/pages/builds" --silent || true
+            for j in 1 2 3 4 5 6 7 8; do sleep 20; live $i-$j && echo "live site is current" && exit 0; done
+          done
+          echo "the live site still shows an old page" && exit 1
