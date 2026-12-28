@@ -1,0 +1,60 @@
+# Writes today's surf call into every break guide, as plain text in the page.
+#
+# The calls are worked out at 13:36 and 13:50 UTC (migration 0019). This runs
+# after that, three times, because GitHub's scheduled runs get delayed or
+# dropped. A run with nothing new commits nothing. If the feed is down or old,
+# the script fails and yesterday's pages stay up; a script in each page hides
+# any day that is already over at that break.
+name: Break calls
+
+on:
+  schedule:
+    - cron: "12 14 * * *"
+    - cron: "50 14 * * *"
+    - cron: "40 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: break-calls
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the calls
+        run: |
+          # Only the last run insists on this morning's feed, so a late feed isn't a false alarm.
+          if [ "${{ github.event.schedule }}" = "40 15 * * *" ]; then
+            python3 scripts/build-break-calls.py --require-today
+          else
+            python3 scripts/build-break-calls.py
+          fi
+
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          if git diff --quiet -- breaks; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name  "boardcall-bot"
+          git config user.email "noreply@boardcall.app"
+          git add breaks
+          git commit -qm "Break calls: $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask Pages to rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # A push made with GITHUB_TOKEN doesn't start the Pages build by itself.
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds" --silent
